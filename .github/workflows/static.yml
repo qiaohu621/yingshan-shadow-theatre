@@ -25,11 +25,17 @@ jobs:
           cp index.html style.css *.mjs _site/
           unzip -q artwork.zip -d _site
           unzip -q vision.zip -d _site
+          unzip -oq v7-update.zip -d _site
           touch _site/.nojekyll
           test -s _site/vendor/hand_landmarker.task
           test -s _site/vendor/wasm/vision_wasm_internal.wasm
           test -s _site/assets/puppets.json
           test -s _site/assets/branding/title_b_v4_light.png
+          test -s _site/pair.mjs
+          test -s _site/victory.mjs
+          test -s _site/assets/audio/lushu.wav
+          test -s _site/assets/audio/kui.wav
+          grep -Fq 'app.mjs?v=7' _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload complete website
